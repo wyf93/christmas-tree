@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081831">
+<title>圣诞奇遇 · Merry Christmas</title>
+<style>
+@font-face{font-family:Vibes;src:url(data:font/woff2;base64,__SCRIPT__) format('woff2');font-display:swap}
+@font-face{font-family:Song;src:url(data:font/woff2;base64,__SERIF__) format('woff2');font-display:swap}
+#night{background-image:url(data:image/webp;base64,__NIGHT__)}
+/* STYLE */
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="music-icon" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 011-1h4m6 0h4a1 1 0 011 1v4m0 6v4a1 1 0 01-1 1h-4m-6 0H5a1 1 0 01-1-1v-4"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="gift-icon" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C11 1 4 .5 5.3 5.2 5.8 7 9 8 12 8Zm0 0c1-7 8-7.5 6.7-2.8C18.2 7 15 8 12 8Z"/></symbol>
+<symbol id="spin-icon" viewBox="0 0 28 22"><path d="M11 15C5 14.6 2.2 12.9 2.2 10.6 2.2 7.6 7.4 6 14 6s11.8 1.6 11.8 4.6c0 2.2-2.5 3.6-7.2 4.1M8 11.3l3.6 3.7L8 18.2"/></symbol>
+<symbol id="gem" viewBox="0 0 20 20"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0" fill="currentColor" stroke="none"/></symbol>
+<symbol id="info-icon" viewBox="0 0 24 24"><path d="M12 11v7m-1-7h1m-1 7h2M12 6v.5" stroke-width="1.9"/></symbol>
+<symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+</defs>
+</svg>
+<div id="world">
+  <div id="night"></div>
+  <canvas id="still" hidden></canvas>
+  <div id="veil" hidden></div>
+  <canvas id="tree" aria-label="可以拖动旋转的三维圣诞树和礼盒"></canvas>
+  <canvas id="snow"></canvas>
+  <div id="shade"></div>
+</div>
+<header id="logo" aria-label="Merry Christmas 圣诞奇遇">
+ <div class="script"><span>Merry</span><span>Christmas</span><svg class="tw1"><use href="#gem"/></svg><svg class="tw2"><use href="#gem"/></svg><svg class="tw3"><use href="#gem"/></svg></div>
+ <div class="tag"><i></i>圣诞奇遇<i></i></div>
+</header>
+<nav>
+ <button id="music" class="round" title="播放音乐" aria-label="播放音乐" aria-pressed="false"><svg><use href="#music-icon"/><path class="mute" d="M3 3l18 18"/></svg></button>
+ <button id="full" class="round" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+</nav>
+<main id="home" hidden>
+ <div class="foot">
+  <button class="primary" id="pick"><svg><use href="#gift-icon"/></svg><span>挑选礼物</span></button>
+  <div class="caption" id="hint">108 款圣诞惊喜 · 仅可拆开一次</div>
+ </div>
+ <span class="guide"><svg><use href="#spin-icon"/></svg><span class="pc">拖动旋转 · 滚轮缩放</span><span class="touch">滑动旋转 · 双指缩放</span></span>
+ <button id="info" class="round" title="玩法说明" aria-label="玩法说明"><svg><use href="#info-icon"/></svg></button>
+</main>
+<section id="detail" hidden aria-label="圣诞礼物">
+  <button class="round" id="back" aria-label="返回圣诞树" title="返回圣诞树"><svg><use href="#close-icon"/></svg></button>
+  <div id="greeting">
+    <div id="intro">A Christmas Gift</div>
+    <div class="tag"><i></i><span id="headline">挑选你的礼盒</span><i></i></div>
+  </div>
+  <div id="arrows">
+    <button class="round" id="prev" aria-label="上一个礼盒"><svg><use href="#arr"/></svg></button>
+    <button class="round" id="next" aria-label="下一个礼盒"><svg><use href="#arr"/></svg></button>
+  </div>
+  <div class="panel" id="choice">
+    <div id="index"></div>
+    <button class="primary" id="unwrap"><svg><use href="#gift-icon"/></svg>拆开礼盒</button>
+    <div class="caption" id="once">每人仅有一次机会</div>
+  </div>
+  <div class="panel" id="received" hidden aria-live="polite">
+    <h1 id="name"></h1>
+    <div id="wish"></div>
+    <div class="row">
+      <button id="return" class="outline">返回圣诞树</button>
+      <button id="card" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存贺卡</button>
+    </div>
+  </div>
+</section>
+<dialog id="rules" aria-label="玩法说明">
+ <button id="closeInfo" class="round" aria-label="关闭"><svg><use href="#close-icon"/></svg></button>
+ <div class="tag"><i></i>圣诞奇遇<i></i></div>
+ <p>拖动旋转圣诞树，用滚轮或双指缩放。点选树下的一只礼盒，预览时可以左右切换。</p>
+ <p>确认拆开后，会从 108 款礼物中随机抽出一款。你可以转动礼物欣赏细节，也可以保存专属贺卡。</p>
+ <p>同一浏览器只能拆一次。礼物仅保存在本机，清除网站数据、退出无痕模式或更换浏览器后，原记录将无法找回。</p>
+ <button class="outline" id="got">知道了</button>
+</dialog>
+<div id="status" role="status">正在点亮圣诞树…</div>
+<script>
+ if(!document.getElementById('tree').getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})){
+   document.getElementById('status').innerText='无法启动 3D 场景，请使用支持 WebGL 2 的浏览器并打开硬件加速。'
+ } else requestAnimationFrame(()=>requestAnimationFrame(()=>{/* CODE */}))
+</script>
+</body>
+</html>

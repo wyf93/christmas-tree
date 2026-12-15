@@ -1,0 +1,23 @@
+{
+  "name": "noel",
+  "version": "1.0.0",
+  "description": "圣诞奇遇 · 3D Christmas gift experience",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node build.mjs",
+    "test:browser": "node build.mjs && node walk.cjs && node parallel.cjs && node touch.cjs",
+    "gallery": "node build.mjs && node gallery.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.180.0"
+  }
+}
